@@ -207,8 +207,8 @@ def restart_game():
         if isinstance(sprite, Clouds):
             sprite.rect.x = screen_width - random.randrange(30, 300, 90)
 
-
 while True:
+    clock.tick(60)
     screen.fill(white)
 
     for event in pygame.event.get():
@@ -223,8 +223,10 @@ while True:
 
     state = get_state(dino, obstacle)
     state_tensor = tf.convert_to_tensor([state], dtype=tf.float32)
-    loaded_model = tf.keras.models.load_model('./dino_model.h5')
-    prediction = loaded_model.predict(state_tensor)
+    if os.path.exists('./dino_model'):
+        prediction = loaded_model.predict(state_tensor)
+    else:
+        prediction = model.predict(state_tensor)
     action = tf.argmax(prediction[0]).numpy()
 
     if action == 1 and dino.rect.y == dino.initialPositionY and isinstance(obstacle, Cactus):
@@ -252,7 +254,7 @@ while True:
             paused = True
             restart_game()
 
-        if score % 100 == 0:
+        if score % 100 == 0 and gameSpeed <= 10:
             gameSpeed += 1
 
         if len(X_train) > 0 and score % 100 == 0:

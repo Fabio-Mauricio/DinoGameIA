@@ -1,3 +1,0 @@
-Arrumar o aumento da velocidade do jogo a cada 100 pontos
-Fazer opção de singleplayer ou rede neural
-Armazenar os models
